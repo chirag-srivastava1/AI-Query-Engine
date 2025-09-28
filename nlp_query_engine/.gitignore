@@ -1,0 +1,39 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.so
+build/
+dist/
+*.egg-info/
+.Python
+
+# Virtual environments
+nlp_env/
+env/
+venv/
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+logs/
+*.log
+
+# Data
+data/uploads/*
+!data/uploads/.gitkeep
+data/embeddings/*
+!data/embeddings/.gitkeep
+
+# Database
+*.db
+*.sqlite
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

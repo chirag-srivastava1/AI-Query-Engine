@@ -1,0 +1,462 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Professional NLP Query Engine</title>
+    <link rel="stylesheet" href="../src/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h2>Initializing AI Query Engine</h2>
+            <p id="loadingText">Loading components...</p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="app-container" id="mainApp" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <span class="logo-text">AI Query Engine</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="nav-menu">
+                <div class="nav-section">
+                    <h3>Main Features</h3>
+                    <a href="#" class="nav-item active" data-tab="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item" data-tab="connect">
+                        <i class="fas fa-database"></i>
+                        <span>Database</span>
+                        <span class="status-indicator" id="dbStatus"></span>
+                    </a>
+                    <a href="#" class="nav-item" data-tab="query">
+                        <i class="fas fa-search"></i>
+                        <span>Query Studio</span>
+                    </a>
+                    <a href="#" class="nav-item" data-tab="documents">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Documents</span>
+                        <span class="badge" id="docCount">0</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <h3>Analytics</h3>
+                    <a href="#" class="nav-item" data-tab="schema">
+                        <i class="fas fa-sitemap"></i>
+                        <span>Schema View</span>
+                    </a>
+                    <a href="#" class="nav-item" data-tab="metrics">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Performance</span>
+                    </a>
+                    <a href="#" class="nav-item" data-tab="history">
+                        <i class="fas fa-history"></i>
+                        <span>Query History</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Admin User</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                </div>
+                
+                <div class="header-right">
+                    <div class="header-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-bolt"></i>
+                            <span id="avgResponseTime">0ms</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-database"></i>
+                            <span id="connectionStatus">Disconnected</span>
+                        </div>
+                    </div>
+                    
+                    <div class="theme-toggle">
+                        <button id="themeToggle">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Panels -->
+            <div class="content-area">
+                
+                <!-- Dashboard Panel -->
+                <div class="content-panel active" id="dashboardPanel">
+                    <div class="dashboard-grid">
+                        <!-- Quick Stats Cards -->
+                        <div class="stats-row">
+                            <div class="stat-card">
+                                <div class="stat-icon queries">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="totalQueries">0</h3>
+                                    <p>Total Queries</p>
+                                    <span class="stat-change">+12% this hour</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon performance">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="avgLatency">0ms</h3>
+                                    <p>Avg Response</p>
+                                    <span class="stat-change">-8% improvement</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon cache">
+                                    <i class="fas fa-memory"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="cacheRate">0%</h3>
+                                    <p>Cache Hit Rate</p>
+                                    <span class="stat-change">Optimal</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon documents">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="docProcessed">0</h3>
+                                    <p>Documents</p>
+                                    <span class="stat-change">Ready for search</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="quick-actions">
+                            <h3>Quick Actions</h3>
+                            <div class="action-grid">
+                                <button class="action-btn" onclick="switchToPanel('connect')">
+                                    <i class="fas fa-plug"></i>
+                                    <span>Connect Database</span>
+                                </button>
+                                <button class="action-btn" onclick="switchToPanel('query')">
+                                    <i class="fas fa-search"></i>
+                                    <span>New Query</span>
+                                </button>
+                                <button class="action-btn" onclick="switchToPanel('documents')">
+                                    <i class="fas fa-upload"></i>
+                                    <span>Upload Documents</span>
+                                </button>
+                                <button class="action-btn" onclick="exportData()">
+                                    <i class="fas fa-download"></i>
+                                    <span>Export Data</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="recent-activity">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-list" id="activityList">
+                                <div class="activity-item">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span>System initialized</span>
+                                    <time>just now</time>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Connection Panel -->
+                <div class="content-panel" id="connectPanel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-database"></i> Database Connection</h2>
+                        <p>Connect to your database and discover its schema automatically</p>
+                    </div>
+                    
+                    <div class="connection-container">
+                        <div class="connection-form">
+                            <form id="dbConnectionForm">
+                                <div class="form-group">
+                                    <label for="connectionString">
+                                        <i class="fas fa-link"></i>
+                                        Database Connection String
+                                    </label>
+                                    <div class="input-group">
+                                        <input type="text" 
+                                               id="connectionString" 
+                                               placeholder="postgresql://user:password@localhost:5432/database"
+                                               value="postgresql://postgres:nlp_password123@localhost:5432/nlp_query_db">
+                                        <button type="button" id="testConnectionBtn" class="test-btn">
+                                            <i class="fas fa-vial"></i>
+                                            Test
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="primary-btn">
+                                        <i class="fas fa-plug"></i>
+                                        Connect & Analyze Schema
+                                    </button>
+                                </div>
+                            </form>
+                            
+                            <div id="connectionStatus" class="status-message"></div>
+                        </div>
+                        
+                        <div class="connection-info">
+                            <div class="info-card">
+                                <h4><i class="fas fa-info-circle"></i> Connection Tips</h4>
+                                <ul>
+                                    <li>Ensure your database is accessible from this application</li>
+                                    <li>The system will automatically discover tables and relationships</li>
+                                    <li>Supported databases: PostgreSQL, MySQL, SQLite</li>
+                                    <li>Schema analysis may take a few seconds for large databases</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="schema-preview" id="schemaPreview" style="display: none;">
+                                <h4><i class="fas fa-table"></i> Discovered Schema</h4>
+                                <div id="schemaDetails"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Query Studio Panel -->
+                <div class="content-panel" id="queryPanel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-search"></i> Query Studio</h2>
+                        <p>Ask questions in natural language - our AI will convert them to SQL</p>
+                    </div>
+                    
+                    <div class="query-studio">
+                        <div class="query-input-section">
+                            <div class="input-container">
+                                <div class="query-input-group">
+                                    <textarea id="queryInput" 
+                                              placeholder="Type your question in natural language...
+
+Examples:
+• How many employees work in the Engineering department?
+• Show me the top 5 highest paid employees
+• What's the average salary by department?
+• Find employees hired in the last 6 months"></textarea>
+                                    <div class="input-actions">
+                                        <button id="clearQueryBtn" class="secondary-btn">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                        <button id="executeQueryBtn" class="primary-btn">
+                                            <i class="fas fa-play"></i>
+                                            Execute Query
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="query-suggestions">
+                                    <h4>💡 Query Suggestions</h4>
+                                    <div class="suggestion-pills">
+                                        <button class="suggestion-pill" onclick="setQuery('How many employees do we have?')">
+                                            Employee Count
+                                        </button>
+                                        <button class="suggestion-pill" onclick="setQuery('Show me all departments')">
+                                            All Departments
+                                        </button>
+                                        <button class="suggestion-pill" onclick="setQuery('Average salary by department')">
+                                            Salary Analysis
+                                        </button>
+                                        <button class="suggestion-pill" onclick="setQuery('Who are the highest paid employees?')">
+                                            Top Earners
+                                        </button>
+                                        <button class="suggestion-pill" onclick="setQuery('List recent hires')">
+                                            Recent Hires
+                                        </button>
+                                        <button class="suggestion-pill" onclick="setQuery('Show departments by budget')">
+                                            Budget Analysis
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="results-section">
+                            <div class="results-header">
+                                <h3><i class="fas fa-table"></i> Query Results</h3>
+                                <div class="results-actions">
+                                    <button id="exportResultsBtn" class="secondary-btn" disabled>
+                                        <i class="fas fa-download"></i>
+                                        Export CSV
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div id="queryResults" class="results-container">
+                                <div class="results-placeholder">
+                                    <i class="fas fa-search fa-3x"></i>
+                                    <h3>Ready for your query</h3>
+                                    <p>Type a natural language question above and click "Execute Query" to see results</p>
+                                </div>
+                            </div>
+                            
+                            <div class="query-info" id="queryInfo" style="display: none;">
+                                <div class="info-row">
+                                    <span class="label">Generated SQL:</span>
+                                    <code id="generatedSQL"></code>
+                                </div>
+                                <div class="info-row">
+                                    <span class="label">Execution Time:</span>
+                                    <span id="executionTime">-</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="label">Results Count:</span>
+                                    <span id="resultCount">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documents Panel -->
+                <div class="content-panel" id="documentsPanel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-file-alt"></i> Document Management</h2>
+                        <p>Upload and process documents for semantic search capabilities</p>
+                    </div>
+                    
+                    <div class="documents-container">
+                        <div class="upload-section">
+                            <div class="upload-zone" id="uploadZone">
+                                <div class="upload-content">
+                                    <i class="fas fa-cloud-upload-alt fa-3x"></i>
+                                    <h3>Drag & Drop Files Here</h3>
+                                    <p>or <button class="link-btn" onclick="document.getElementById('fileInput').click()">browse files</button></p>
+                                    <div class="supported-formats">
+                                        <span>Supported: PDF, DOCX, TXT, CSV</span>
+                                        <span>Max size: 10MB per file</span>
+                                    </div>
+                                    <input type="file" id="fileInput" multiple accept=".pdf,.docx,.txt,.csv" style="display: none;">
+                                </div>
+                            </div>
+                            
+                            <div class="upload-progress" id="uploadProgress" style="display: none;">
+                                <div class="progress-header">
+                                    <h4>Processing Documents...</h4>
+                                    <span id="progressPercent">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progressFill"></div>
+                                </div>
+                                <div class="progress-details">
+                                    <span id="currentFile">Initializing...</span>
+                                    <span id="fileCount">0 of 0 files</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="documents-list">
+                            <h3>Uploaded Documents</h3>
+                            <div id="documentsList" class="documents-grid">
+                                <div class="no-documents">
+                                    <i class="fas fa-inbox"></i>
+                                    <p>No documents uploaded yet</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other panels (schema, metrics, history) with placeholder content -->
+                <div class="content-panel" id="schemaPanel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-sitemap"></i> Database Schema</h2>
+                        <p>Visual representation of your database structure</p>
+                    </div>
+                    <div class="coming-soon">
+                        <i class="fas fa-tools fa-3x"></i>
+                        <h3>Schema visualization coming soon</h3>
+                        <p>Connect to a database to see schema structure</p>
+                    </div>
+                </div>
+
+                <div class="content-panel" id="metricsPanel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-chart-line"></i> Performance Metrics</h2>
+                        <p>Real-time system performance monitoring</p>
+                    </div>
+                    <div class="metrics-preview">
+                        <div class="metric-cards">
+                            <div class="metric-card">
+                                <i class="fas fa-clock"></i>
+                                <h4>Response Time</h4>
+                                <span id="metricsResponseTime">0ms</span>
+                            </div>
+                            <div class="metric-card">
+                                <i class="fas fa-check-circle"></i>
+                                <h4>Success Rate</h4>
+                                <span id="metricsSuccessRate">100%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-panel" id="historyPanel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-history"></i> Query History</h2>
+                        <p>Review and rerun previous queries</p>
+                    </div>
+                    <div id="historyList" class="history-container">
+                        <div class="no-history">
+                            <i class="fas fa-clock fa-3x"></i>
+                            <p>No query history yet</p>
+                            <p>Execute some queries to see them here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <!-- Scripts -->
+    <script src="../src/app.js"></script>
+</body>
+</html> 
