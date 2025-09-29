@@ -1,6 +1,6 @@
  AI Query Engine – Document-Enhanced NLP to SQL
 
-**Version:** 4.0 | **Type:** Full-Stack Web Application | **Tech Stack:** Python, FastAPI, PostgreSQL, JavaScript  
+ **Type:** Full-Stack Web Application | **Tech Stack:** Python, FastAPI, PostgreSQL, JavaScript  
 
 Convert natural language questions into SQL queries and enrich results with insights from uploaded documents
 
