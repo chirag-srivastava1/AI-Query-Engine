@@ -36,10 +36,7 @@ AI-Query-Engine/
 ├── requirements.txt # Python dependencies
 └── README.md
 
-yaml
-Copy code
 
----
 
  Setup Instructions
 
@@ -50,25 +47,20 @@ cd AI-Query-Engine
 2. Backend Setup (Python & FastAPI)
 Create a virtual environment:
 
-bash
-Copy code
+
 python -m venv venv
 Activate the environment:
 
 Windows:
 
-bash
-Copy code
 venv\Scripts\activate
 Mac/Linux:
 
-bash
-Copy code
+
 source venv/bin/activate
 Install dependencies:
 
-bash
-Copy code
+
 pip install -r requirements.txt
 3. Database Setup (PostgreSQL)
 Install PostgreSQL (if not already installed).
@@ -76,18 +68,14 @@ Install PostgreSQL (if not already installed).
 Create a new database:
 
 sql
-Copy code
 CREATE DATABASE ai_query_engine;
 Execute the initialization script:
 
-bash
-Copy code
+
 psql -U your_username -d ai_query_engine -f database/init.sql
 Update database credentials in backend/models.py or .env file.
 
 4. Run the Backend
-bash
-Copy code
 uvicorn backend.main:app --reload
 Backend will run at: http://127.0.0.1:8000/
 
